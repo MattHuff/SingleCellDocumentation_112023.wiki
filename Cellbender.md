@@ -1,8 +1,8 @@
-[Cellbinder](https://cellbender.readthedocs.io/en/latest/index.html) is used in our pipeline to remove ambient RNA from the raw output of [[Cell Ranger]]. In doing so, it can also remove empty droplets - those without coverage from any Fastq dataset, which allows it to supersede DropletQC.
+[Cellbender](https://cellbender.readthedocs.io/en/latest/index.html) is used in our pipeline to remove ambient RNA from the raw output of [[Cell Ranger]]. In doing so, it can also remove empty droplets - those without coverage from any Fastq dataset, which allows it to supersede DropletQC.
 
-# 1. Install Cellbinder
+# 1. Install Cellbender
 
-The documentation listed at the top of this page includes multiple options for installing Cellbinder. Their recommendation is to create a [conda](https://docs.conda.io/en/latest/) environment and install with `pip install cellbinder` within the environment, which would look something like this:
+The documentation listed at the top of this page includes multiple options for installing Cellbender. Their recommendation is to create a [conda](https://docs.conda.io/en/latest/) environment and install with `pip install cellbender` within the environment, which would look something like this:
 
 ```
 (base) $ conda create -n cellbender python=3.7
