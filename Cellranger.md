@@ -61,4 +61,22 @@ tar -xvf pbmc_1k_v3_fastqs.tar
 tar -xvzf https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2020-A.tar.gz
 ```
 
-The main difference between these two commands is the addition of the `-z` option when decompressing the genome files - this option indicates that the input tar file has that additional layer of compression.
+The main difference between these two commands is the addition of the `-z` option when decompressing the genome files - this option indicates that the input tar file has that additional layer of compression ("z" for zipped). The `-x` option indicates that this program is going to decompress ("x" for extract) the archive file. The `-v` option prints the name of each file in the tar file as it is decompressed ("v" for verbose). The `-f` option is needed to specify a specific file.
+
+# 4. Running Count
+
+Cell Ranger count has four primary options we will use in this example analysis:
+
+* `--id` is used to specify a job ID for your process, which will determine the name of your output directory. This can be anything you want, but I would strongly recommend you give it a name that you will easily remember. For now, I used the name given in the example analysis.
+* `--fastqs` points to the name of the directory containing the Fastq files. You only need to provide the path to the directory, Cell Ranger will identify all Fastqs in the directory.
+* `--sample` specifies which samples to include in the analysis, specifically by searching for one or more samples with names that match the provided string. This is optional in the current analysis, but you may want to run on a specific handful of samples in a real analysis.
+* `--transcriptome` specifies the location of your reference files.
+
+```
+cellranger count --id=run_count_1kpbmcs \
+   --fastqs=/data/pbmc_1k_v3_fastqs \                
+   --sample=pbmc_1k_v3 \
+   --transcriptome=/data/refdata-gex-GRCh38-2020-A
+```
+
+If you are trying to run this on your personal computer, it will likely fail - this is a memory-intensive job that should be run on the cluster. This process should take some time, but it should not immediately fail. If you have gotten it to produce the `Job failed in stage code` on your computer, that means Cell Ranger was working, but didn't have the memory to complete the job.
