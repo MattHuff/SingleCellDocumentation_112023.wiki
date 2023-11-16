@@ -5,5 +5,11 @@ Steps of the pipeline so far:
 1. Quality Control - FastQC
 2. Align and Quantify Count - [[Cell Ranger]]
 3. REmove Ambient RNA - [[Cellbender]]/FastCAR
-4. Identify Empty Droplet - DropletQC
-5. Seurat
+4. Identify Empty Droplet - DropletQC (Optional)
+5. Data Clustering - [[Seurat]]
+6. Find Markers - Presto/Findmarker
+7. Celltype Annotation
+8. Visualize Markers - Nebulosa, ScGate
+9. Differential Gene Expression - Libra
+10. Pathway Analysis - CellChate
+11. GO Analysis - ClusterProfiler
