@@ -201,6 +201,8 @@ write.csv(filtering, file = paste0(qcviz_path, "/pm_numi_all_counts.csv"))
 ```
 
 ## Remove MT genes
+
+```
 nUMI_thresh <- 10000
 mito_thresh <- 20
 
