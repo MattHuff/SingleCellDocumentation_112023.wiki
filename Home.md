@@ -6,10 +6,10 @@ Steps of the pipeline so far:
 2. Align and Quantify Count - [[Cell Ranger]]
 3. REmove Ambient RNA - [[Cellbender]]/FastCAR
 4. Identify Empty Droplets - DropletQC (Optional)
-5. Data Clustering - [[Seurat]]
-6. Find Markers - Presto/Findmarker
-7. Celltype Annotation - Garnett, ScType, ScPred
+5. Data Clustering - [[Seurat]], [[Remove Doublets]]
+6. Find Markers - [[Presto]]
+7. Celltype Annotation - [[Garnett and ScType]], [[ScPred]]
 8. Visualize Markers - Nebulosa, ScGate
-9. Differential Gene Expression - Libra
+9. Differential Gene Expression - [[Libra]]
 10. Pathway Analysis - CellChat
 11. GO Analysis - ClusterProfiler
