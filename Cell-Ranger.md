@@ -1,6 +1,10 @@
 [Cell Ranger](https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/what-is-cell-ranger) is a tool that allows for alignment of scRNASeq data to a reference genome and counting of aligned scRNASeq reads to genes in your reference. This documentation will go over the installation and implementation of Cell Ranger.
 
-# 1. Installation (Docker).
+# 1. Loading Singularity
+
+The Palmetto Cluster utilizes Singularity over Docker due to some security risks involved in Docker. BioCM has already created Singularity images that allow you to run packages of interest, so make sure you can run Singularity by installing it through either pip or conda/mamba.
+
+## 1a. Installation (Docker).
 
 Because I am running a system that does not support native usage of Cell Ranger, I downloaded [Docker Desktop](https://www.docker.com/products/docker-desktop/), which gives me the ability to run the `docker` commands in my command line. Once you have installed docker, run the following command to get access to the docker image:
 
