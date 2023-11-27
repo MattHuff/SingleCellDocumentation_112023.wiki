@@ -68,3 +68,38 @@ done
 
 The first few lines in this for loop are used to isolate the filename from the direct path. Then, the "echo" command is used to confirm that you are getting the expected filename and basename from these commands. I recommend running these first commands on their own, before adding the `mkdir` or `fastqc` commands, to confirm that you are getting sensible output; the last thing you want is for this analysis to fail due to using the wrong extension. The `mkdir` command makes the directory containing your fastqc results, and the `-p` option makes sure it will not give you an error while running.
 
+## Submitting on Palmetto Cluster
+
+If you are running this on the Palmetto Cluster, save your file as a `.qsh` script, and include a header giving information on your job's name, walltime, and any other information you want to include:
+
+```
+#!/bin/bash
+
+#PBS -N 1_Fastqc
+#PBS -l walltime=04:00:00
+#PBS -j oe
+
+source ~/.bashrc
+mamba activate fastqc
+cd $PBS_O_WORKDIR
+
+for f in /zfs/musc3/huffmat/scRNAseq/raw_data/*.fastq.gz
+do
+	filename=$(basename "$f")
+	base="${filename%%.fastq*}"
+	echo "filename $filename base $base"
+	mkdir -p $base.fastQC
+
+	fastqc -o $base.fastQC --threads 10 $f >& $base.fastQC.out
+done
+```
+
+# MultiQC - Optional
+
+FastQC produces individual HTML files for each sample. MultiQC is a tool that collects the results of FastQC for each sample and visualizes them in a single HTML report file. The command I provided to create the mamba environment installed `MultiQC` as well, so as long as that environment is active, you can run MultiQC. The command to run it is simple:
+
+```
+multiqc .
+```
+
+This command searches the current directory (`.`) for FastQC results, which is used as input to produce the combined HTML file. This file will always be saved as `multiqc_report.html`, I recommend renaming it to something specific so you will know which project it came from and don't have multiple files with the same name.
