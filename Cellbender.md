@@ -63,3 +63,5 @@ The official documentation includes an option called `--cuda`, which may give yo
 
 * `#PBS -l select=1:ncpus=16:ngpus=2:mem=200gb` - Specifically requests GPUs in addition to CPUs.
 * `singularity exec --nv` - required to enable GPUs in the container.
+
+When a cellbender run is finished, the h5 file you want is the "filtered" file - this file excludes empty droplets, so it's best to move forward using it.
