@@ -28,7 +28,7 @@ library(stringr)
 If you run into issues installing the package `SeuratData`, you will need to install the `devtools` package and install it with this command:
 
 ```
-install.github("SeuratData")
+install_github("SeuratData")
 ```
 
 # 3. Setting Work Directory
@@ -47,7 +47,9 @@ dir.create("katy_samples", recursive = T)
 
 # 4. Run Seurat - Integrated Analysis
 
-This analysis will likely fail if you run it on your own computer; Sample 1 did not properly filter the same way the other files did, so it is much larger, making analysis memory-intensive. Despite this, I can confirm that these steps work and can be run.
+This analysis will likely fail if you run it on your own computer; Sample 1 did not properly filter the same way the other files did, so it is much larger, making analysis memory-intensive. Despite this, I can confirm that these steps work and can be run. Alternatively, skip Sample 1 and run this only on Samples 2-4.
+
+Another point of concern is you available version of Seurat. Seurat v5 has changed how the Seurat Object stores "counts" objects, which affects certain commands in the pipeline. Most notably, the "RNA" assay no longer has an "data" layer, which results in some adjustments to the pipeline compared to what I had previously provided. This page will use the Seurat v5 instructions.
 
 ## Step 1: Obtain Seurat Objects for All Samples
 
@@ -55,7 +57,8 @@ This analysis will likely fail if you run it on your own computer; Sample 1 did 
 file_names <- list.files(path = "katy_samples", pattern = "\\.h5", full.names = TRUE)
 h5_read <- lapply(file_names, Read10X_h5)
 h5_seurat <- lapply(h5_read, CreateSeuratObject)
-h5_seurat <- merge(h5_seurat[[1]], y = h5_seurat[2:length(h5_seurat)], add.cell.ids = c("1", "2", "3", "4"), project = "katy_integrated")
+h5_seurat <- merge(h5_seurat[[1]], y = h5_seurat[2:length(h5_seurat)], add.cell.ids = c("2", "3", "4"), project = "katy_integrated")
+h5_seurat <- JoinLayers(h5_seurat)
 
 # Add sample column to metadata
 sample <- str_split_i(colnames(h5_seurat), pattern = "_", 1)
@@ -206,7 +209,7 @@ write.csv(filtering, file = paste0(qcviz_path, "/pm_numi_all_counts.csv"))
 nUMI_thresh <- 10000
 mito_thresh <- 20
 
-mito_filtered <- h5_seurat@assays$RNA@counts[str_subset(rownames(h5_seurat@assays$RNA@counts),
+mito_filtered <- LayerData(h5_seurat, assay = "RNA", layer = "counts")[str_subset(rownames(LayerData(h5_seurat, assay = "RNA", layer = "counts")),
                                                         pattern = "^[Mm][Tt]",
                                                         negate = TRUE),]
 
