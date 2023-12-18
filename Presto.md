@@ -16,6 +16,7 @@ As mentioned in previous pages, it is a good idea to keep saving your RD5 object
 
 ```
 h5_seurat_no_dbl <- readRDS("katy_samples/03a_filtered_integrated_norris.rds")
+DefaultAssay(h5_seurat_no_dbl) <- "integrated"
 ```
 
 ## Get Clusters
@@ -27,7 +28,7 @@ h5_seurat_no_dbl$seurat_clusters <- h5_seurat_no_dbl$integrated_snn_res.0.6
 ## Run Presto
 
 ```
-presto_markers <- wilcoxauc(h5_seurat_no_dbl, "seurat_clusters")
+presto_markers <- wilcoxauc(h5_seurat_no_dbl, "seurat_clusters", seurat_assay = "SCT")
 
 # Write markers to output file:
 write.csv(presto_markers, file = "katy_samples/presto_markers_clusters.csv")
