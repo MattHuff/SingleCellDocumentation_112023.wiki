@@ -8,7 +8,7 @@ Steps of the pipeline so far:
 4. Identify Empty Droplets - DropletQC (Optional)
 5. Data Clustering - [[Seurat]], [[Remove Doublets]]
 6. Find Markers - [[Presto]]
-7. Celltype Annotation - [[Garnett and ScType]], [[ScPred]]
+7. Celltype Annotation - [[Garnett, ScType, and DotPlots]]
 8. Visualize Markers - Nebulosa, ScGate (Optional)
 9. Differential Gene Expression - [[Libra]]
 10. Pathway Analysis - CellChat
