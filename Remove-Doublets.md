@@ -21,6 +21,7 @@ If you are still working in the same R session in which you ran the previous Seu
 
 ```
 h5_seurat_integrated <- readRDS(file = "katy_samples/03_processed_integrated_norris.rds")
+h5_seurat_integrated <- JoinLayers(h5_seurat_integrated)
 ```
 
 ## Convert Seurat Object to Single Cell Experiment (SCE) Object
