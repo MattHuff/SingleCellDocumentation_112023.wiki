@@ -10,5 +10,5 @@ Steps of the pipeline so far:
 6. Find Markers - [[Presto]]
 7. Celltype Annotation - [[Garnett, ScType, and DotPlots]]
 8. Differential Gene Expression - [[MAST]]
-9. Pathway Analysis - MSigDBR
-10. GO Analysis - EnrichR 
+9. Pathway Analysis - [[MSigDBR]]
+10. GO Analysis - [[EnrichR]] 
