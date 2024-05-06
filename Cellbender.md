@@ -65,3 +65,20 @@ The official documentation includes an option called `--cuda`, which may give yo
 * `singularity exec --nv` - required to enable GPUs in the container.
 
 When a cellbender run is finished, the h5 file you want is the "filtered" file - this file excludes empty droplets, so it's best to move forward using it.
+
+## Update 05/06/24 - PyTable
+
+The latest version of Cellbender produces an h5 file that is incompatible with Seurat's `Read10X_h5()` command. This is likely to be corrected in a later version of Seurat, but for now, [Cellbender's official documentation](https://cellbender.readthedocs.io/en/latest/tutorial/index.html#open-in-seurat) recommends running the `ptrepack` command of [PyTables](https://www.pytables.org/index.html) to make the table Seurat-compatible.
+
+```
+for h in *.h5
+do
+	BASE=$(basename $h | sed 's/.h5//g')
+	echo $h
+	echo $BASE
+
+	ptrepack --complevel 5 ${h}:/matrix ${BASE}_seurat.h5:/matrix
+done
+```
+
+This step was not necessary for the initial set of files, but it was run on the next set of files.
